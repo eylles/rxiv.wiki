@@ -19,12 +19,12 @@ do
               ifinstalled mediainfo && notify-send -i "$file" "File information " "$(mediainfo "$file")" ;;
         "w")  setbg "$file" & ;;
         "c")  # copy image to dir
-              [ -z "$destdir" ] && destdir="$(sed "s/\s.*#.*$//;/^\s*$/d" ~/.config/directories | awk '{print $2}' | dmenu -l 20 -i -p "Copy file(s) to where?" | sed "s|~|$HOME|g")"
+              [ -z "$destdir" ] && destdir="$(awk '!/^#/{sub(/\$HOME/,"~");sub(/.*=/,"");gsub(/"/,"");print $1}' ~/.config/user-dirs.dirs | dmenu -l 20 -i -p "Copy file(s) to where?" | sed "s|~|$HOME|g")"
               [ -z "$destdir" ] && exit
               cp "$file" "$destdir" && notify-send -i "$(readlink -f "$file")" "$file copied to $destdir." &
               ;;
         "m")  # move image to dir
-              [ -z "$destdir" ] && destdir="$(sed "s/\s.*#.*$//;/^\s*$/d" ~/.config/directories | awk '{print $2}' | dmenu -l 20 -i -p "Move file(s) to where?" | sed "s|~|$HOME|g")"
+              [ -z "$destdir" ] && destdir="$(awk '!/^#/{sub(/\$HOME/,"~");sub(/.*=/,"");gsub(/"/,"");print $1}' ~/.config/user-dirs.dirs | dmenu -l 20 -i -p "Move file(s) to where?" | sed "s|~|$HOME|g")"
               [ -z "$destdir" ] && exit
               mv "$file" "$destdir" && notify-send -i "$(readlink -f "$file")" "$file moved to $destdir." &
               ;;
